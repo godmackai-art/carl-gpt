@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-red: #E53935;
+  --color-brand-red-hover: #D32F2F;
+  --color-brand-blue: #E53935;
+  --color-brand-cyan: #E53935;
+  --color-brand-violet: #E53935;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #171717;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #101010;
+    color: #F5F5F5;
+  }
+}
+
+.glass-surface {
+  @apply bg-[#F7F7F7] dark:bg-[#171717] border border-neutral-200 dark:border-neutral-800;
+}
+
+.glass-surface-strong {
+  @apply bg-white dark:bg-[#1B1B1B] border border-neutral-200 dark:border-neutral-800;
+}
+
+.bg-aurora {
+  background-image: none;
+}
+
+.dark .bg-aurora {
+  background-image: none;
+}
+
+.prose-carl {
+  @apply text-[15px] leading-[1.68] text-[#171717] dark:text-[#EDEDED];
+}
+.prose-carl p {
+  @apply my-3;
+}
+.prose-carl p:first-child {
+  @apply mt-0;
+}
+.prose-carl p:last-child {
+  @apply mb-0;
+}
+.prose-carl ul {
+  @apply list-disc pl-5 my-3 space-y-1.5;
+}
+.prose-carl ol {
+  @apply list-decimal pl-5 my-3 space-y-1.5;
+}
+.prose-carl h1, .prose-carl h2, .prose-carl h3 {
+  @apply font-semibold text-[#171717] dark:text-white mt-5 mb-2 tracking-tight;
+}
+.prose-carl h1 { @apply text-xl; }
+.prose-carl h2 { @apply text-lg; }
+.prose-carl h3 { @apply text-base; }
+.prose-carl table {
+  @apply w-full border-collapse my-4 text-sm overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-800;
+}
+.prose-carl th {
+  @apply bg-[#F7F7F7] dark:bg-[#1E1E1E] text-left px-3 py-2 font-semibold border-b border-neutral-200 dark:border-neutral-800;
+}
+.prose-carl td {
+  @apply px-3 py-2 border-b border-neutral-200/80 dark:border-neutral-800;
+}
+.prose-carl a {
+  @apply text-[#E53935] hover:underline underline-offset-2;
+}
+.prose-carl blockquote {
+  @apply italic text-[#525252] dark:text-neutral-400 px-4 py-2 my-3 border border-neutral-200 dark:border-neutral-800 rounded-lg bg-[#F7F7F7] dark:bg-[#171717];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

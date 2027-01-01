@@ -1,0 +1,6 @@
+{
+  "name": "CARL GPT",
+  "description": "Independent AI assistant platform for conversations, image generation, voice sessions, file understanding, and subscription management.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,83 @@
+{
+  "entitlements": {},
+  "usage": {},
+  "dailyUsage": {},
+  "guestSessions": {
+    "gs_c14e51548fc3aa82718098dadf847f3e": {
+      "sessionId": "gs_c14e51548fc3aa82718098dadf847f3e",
+      "promptCount": 0,
+      "maxPrompts": 5,
+      "ipHash": "bd396aa4634e199df7f74950",
+      "status": "active",
+      "title": "New Chat",
+      "messages": [],
+      "migratedToUserId": null,
+      "createdAt": "2027-01-01T16:23:30.240Z",
+      "expiresAt": "2027-01-08T16:23:30.240Z",
+      "updatedAt": "2027-01-01T16:23:30.240Z"
+    },
+    "gs_6e8297356f8d41ffb000d9619a34bb91": {
+      "sessionId": "gs_6e8297356f8d41ffb000d9619a34bb91",
+      "promptCount": 0,
+      "maxPrompts": 5,
+      "ipHash": "a6ea6749905af57be1eaeac1",
+      "status": "active",
+      "title": "New Chat",
+      "messages": [],
+      "migratedToUserId": null,
+      "createdAt": "2027-01-01T16:37:56.673Z",
+      "expiresAt": "2027-01-08T16:37:56.673Z",
+      "updatedAt": "2027-01-01T16:37:56.673Z"
+    }
+  },
+  "guestIpDaily": {},
+  "users": {
+    "d78DT1lWtVWO5ui7kZFCDJvxcuD3": {
+      "userId": "d78DT1lWtVWO5ui7kZFCDJvxcuD3",
+      "email": "stevenevel003@gmail.com",
+      "displayName": "Steve Nevel",
+      "emailVerified": true,
+      "createdAt": "2027-01-01T16:18:08.385Z",
+      "lastSeenAt": "2027-01-01T16:18:08.385Z"
+    }
+  },
+  "stripeCustomerToUid": {},
+  "researchJobs": {},
+  "scheduledTasks": {},
+  "sharedLinks": {},
+  "artifacts": {},
+  "auditLogs": [],
+  "errors": [],
+  "limits": {
+    "monthlyRequests": 1000,
+    "monthlyTokens": 1500000,
+    "monthlyImages": 120,
+    "monthlyAudioSeconds": 7200,
+    "monthlyFiles": 100,
+    "requestsPerMinute": 30
+  },
+  "models": [
+    {
+      "id": "gpt-4.1-nano",
+      "label": "Fast",
+      "tier": "fast",
+      "description": "Quick everyday answers, summaries, and translations.",
+      "enabled": true
+    },
+    {
+      "id": "gpt-4.1-mini",
+      "label": "Standard",
+      "tier": "standard",
+      "description": "Balanced writing, code generation, vision, and tool calling.",
+      "enabled": true
+    },
+    {
+      "id": "o4-mini",
+      "label": "Reasoning",
+      "tier": "reasoning",
+      "description": "Multi-step mathematics, architecture, and deep problem solving.",
+      "enabled": true
+    }
+  ],
+  "webhookEventsSeen": []
+}

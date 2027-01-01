@@ -1,0 +1,515 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and personal preferences stored under users/{userId}. Billing entitlements are verified server-side.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Authentication UID matching the document path."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User's visible display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "User email address (PII, owner/admin read only)."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional profile avatar URL."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "description": "Immutable client-side role field. Always 'user' on self-registration."
+        },
+        "themePreference": {
+          "type": "string",
+          "enum": ["light", "dark", "system"],
+          "description": "Preferred visual theme mode."
+        },
+        "languagePreference": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Preferred interface language code (e.g., en, es, fr)."
+        },
+        "voicePreference": {
+          "type": "string",
+          "enum": ["alloy", "ash", "ballad", "coral", "echo", "sage", "shimmer", "verse"],
+          "description": "Preferred OpenAI text-to-speech and realtime voice."
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Last synced email verification status flag."
+        },
+        "customInstructions": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "memoryEnabled": {
+          "type": "boolean"
+        },
+        "responseStyle": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "formattingPreference": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "interests": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["userId", "displayName", "email", "role", "themePreference", "languagePreference", "voicePreference", "emailVerified", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A single multi-turn chat thread owned by a user.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "folder": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "messageCount": {
+          "type": "number"
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["conversationId", "userId", "title", "model", "messageCount", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single message within a user's conversation.",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "conversationId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant", "system"]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["complete", "streaming", "error", "stopped"]
+        },
+        "feedback": {
+          "type": "string",
+          "enum": ["up", "down", "none"]
+        },
+        "attachments": {
+          "type": "array",
+          "description": "Up to 10 bounded attachment metadata objects."
+        },
+        "sources": {
+          "type": "array",
+          "description": "Up to 25 verified web search citation objects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["messageId", "conversationId", "userId", "role", "content", "status", "createdAt", "updatedAt"]
+    },
+    "GeneratedImage": {
+      "title": "GeneratedImage",
+      "description": "Metadata for an image created or edited via OpenAI Images API and saved to Firebase Storage or server media store.",
+      "type": "object",
+      "properties": {
+        "imageId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "revisedPrompt": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "size": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "quality": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["generate", "edit"]
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["imageId", "userId", "prompt", "model", "size", "quality", "mode", "imageUrl", "createdAt"]
+    },
+    "UsageRecord": {
+      "title": "UsageRecord",
+      "description": "Monthly usage snapshot per user for display and reporting (authoritative enforcement lives server-side).",
+      "type": "object",
+      "properties": {
+        "usageId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "periodKey": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "textTokens": {
+          "type": "number"
+        },
+        "aiRequests": {
+          "type": "number"
+        },
+        "generatedImages": {
+          "type": "number"
+        },
+        "audioSeconds": {
+          "type": "number"
+        },
+        "filesProcessed": {
+          "type": "number"
+        },
+        "estimatedCostUsd": {
+          "type": "number"
+        },
+        "dailyAllowance": {
+          "type": "number"
+        },
+        "tokensConsumed": {
+          "type": "number"
+        },
+        "tokensRemaining": {
+          "type": "number"
+        },
+        "resetDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "accountPlan": {
+          "type": "string",
+          "enum": ["free", "monthly", "annual"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["usageId", "userId", "periodKey", "textTokens", "aiRequests", "generatedImages", "audioSeconds", "filesProcessed", "estimatedCostUsd", "updatedAt"]
+    },
+    "UploadedFileRecord": {
+      "title": "UploadedFileRecord",
+      "description": "Metadata for a user-uploaded document or image attachment.",
+      "type": "object",
+      "properties": {
+        "uploadId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "downloadUrl": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "extractedTextPreview": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uploadId", "userId", "fileName", "mimeType", "sizeBytes", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "User workspace project organizing related conversations and uploaded files.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 6000
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "files": {
+          "type": "array",
+          "description": "Up to 25 bounded project file metadata objects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["projectId", "userId", "name", "icon", "createdAt", "updatedAt"]
+    },
+    "GuestSession": {
+      "title": "GuestSession",
+      "description": "Server-managed anonymous guest session record enforcing the 5-prompt allowance.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "promptCount": {
+          "type": "number"
+        },
+        "maxPrompts": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "exhausted", "migrated", "expired"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["sessionId", "promptCount", "maxPrompts", "status", "createdAt", "expiresAt"]
+    },
+    "Memory": {
+      "title": "Memory",
+      "description": "User-controlled persistent AI memory item.",
+      "type": "object",
+      "properties": {
+        "memoryId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "category": { "type": "string", "enum": ["preference", "goal", "fact", "style"] },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memoryId", "userId", "content", "category", "enabled", "createdAt", "updatedAt"]
+    },
+    "Assistant": {
+      "title": "Assistant",
+      "description": "User-created custom AI assistant configuration.",
+      "type": "object",
+      "properties": {
+        "assistantId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "instructions": { "type": "string", "maxLength": 6000 },
+        "icon": { "type": "string", "maxLength": 32 },
+        "capabilities": { "type": "array" },
+        "files": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assistantId", "userId", "name", "description", "instructions", "icon", "capabilities", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user profile and preferences."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "Conversation" },
+      "description": "Per-user AI chat conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "Message" },
+      "description": "Messages belonging to a specific user conversation."
+    },
+    "/users/{userId}/generatedImages/{imageId}": {
+      "schema": { "$ref": "GeneratedImage" },
+      "description": "Metadata for user-generated or edited images."
+    },
+    "/users/{userId}/usage/{usageId}": {
+      "schema": { "$ref": "UsageRecord" },
+      "description": "Per-user monthly usage records."
+    },
+    "/users/{userId}/uploads/{uploadId}": {
+      "schema": { "$ref": "UploadedFileRecord" },
+      "description": "Metadata for user-uploaded documents and images."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "Project" },
+      "description": "Per-user projects organizing conversations and uploaded files."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "Memory" },
+      "description": "Per-user persistent memory entries."
+    },
+    "/users/{userId}/assistants/{assistantId}": {
+      "schema": { "$ref": "Assistant" },
+      "description": "Per-user custom AI assistants."
+    },
+    "/guestSessions/{sessionId}": {
+      "schema": { "$ref": "GuestSession" },
+      "description": "Server-authoritative anonymous guest prompt sessions (no direct client writes)."
+    }
+  }
+}
