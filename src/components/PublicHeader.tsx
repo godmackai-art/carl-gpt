@@ -21,10 +21,10 @@ export function PublicHeader() {
   };
 
   const navItems = [
-    { label: 'Features', target: '/#features' },
-    { label: 'How It Works', target: '/#how-it-works' },
+    { label: 'Features', target: '/features' },
+    { label: 'About', target: '/about' },
     { label: 'Pricing', target: '/pricing' },
-    { label: 'FAQ', target: '/#faq' },
+    { label: 'Chat', target: '/' },
   ];
 
   return (
@@ -68,7 +68,7 @@ export function PublicHeader() {
             <button
               type="button"
               onClick={() => handleNav('/chat')}
-              className="hidden sm:inline-flex px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex px-4 py-2 rounded-lg bg-[#E53935] hover:bg-[#D32F2F] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
             >
               Open Workspace
             </button>
@@ -76,7 +76,7 @@ export function PublicHeader() {
             <button
               type="button"
               onClick={() => handleNav('/register')}
-              className="hidden sm:inline-flex px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex px-4 py-2 rounded-lg bg-[#E53935] hover:bg-[#D32F2F] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
             >
               Get Started
             </button>

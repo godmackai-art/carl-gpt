@@ -23,8 +23,13 @@ export function PublicFooter() {
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-4">Platform</h3>
             <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
-                <button type="button" onClick={() => navigate('/#features')} className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  About & Features
+                <button type="button" onClick={() => navigate('/features')} className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  Features
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => navigate('/about')} className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  About
                 </button>
               </li>
               <li>

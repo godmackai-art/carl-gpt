@@ -3,18 +3,90 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CARL GPT — Meet your new intelligent assistant</title>
-    <meta name="description" content="Chat, create, explore and bring your ideas to life with CARL GPT. Conversations, image generation, voice AI, and document understanding in one workspace." />
-    <meta property="og:title" content="CARL GPT — Meet your new intelligent assistant" />
-    <meta property="og:description" content="Chat, create, explore and bring your ideas to life with CARL GPT. Conversations, image generation, voice AI, and document understanding in one workspace." />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="CARL GPT" />
+    <meta name="application-name" content="CARL GPT" />
+    <meta name="theme-color" content="#080808" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CARL GPT" />
+
+    <title>CARL GPT – Your AI Assistant for Everything</title>
+    <meta
+      name="description"
+      content="Meet CARL GPT, your intelligent AI assistant for conversations, web research, image generation, voice, coding, document analysis and productivity."
+    />
+    <link rel="canonical" href="%PUBLIC_SITE_URL%/" />
+
+    <!-- Icons & Web App Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CARL GPT" />
+    <meta property="og:title" content="CARL GPT – Your AI Assistant for Everything" />
+    <meta
+      property="og:description"
+      content="Your intelligent AI workspace for conversations, research, creativity and productivity."
+    />
+    <meta property="og:url" content="%PUBLIC_SITE_URL%/" />
+    <meta property="og:image" content="%PUBLIC_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CARL GPT – Your AI Assistant for Everything" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="/assets/aistudio/Glassy_C_Emblem_with_Carl_GPT_Wordmark_36dc5d02.png" />
+    <meta name="twitter:title" content="CARL GPT – Your AI Assistant for Everything" />
+    <meta name="twitter:description" content="Your intelligent AI assistant for everything." />
+    <meta name="twitter:image" content="%PUBLIC_SITE_URL%/og-image.png" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "CARL GPT",
+            "url": "%PUBLIC_SITE_URL%/",
+            "logo": "%PUBLIC_SITE_URL%/icon-512.png",
+            "description": "CARL GPT is your intelligent AI assistant for conversations, web research, image generation, voice, coding, document analysis and productivity."
+          },
+          {
+            "@type": "WebSite",
+            "name": "CARL GPT",
+            "url": "%PUBLIC_SITE_URL%/",
+            "description": "Meet CARL GPT, your intelligent AI assistant for conversations, web research, image generation, voice, coding, document analysis and productivity."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "CARL GPT",
+            "applicationCategory": "ProductivityApplication",
+            "operatingSystem": "Web",
+            "url": "%PUBLIC_SITE_URL%/",
+            "description": "CARL GPT is your intelligent AI assistant for conversations, web research, image generation, voice, coding, document analysis and productivity."
+          }
+        ]
+      }
+    </script>
   </head>
-  <body class="bg-[#F8FAFC] text-slate-900 dark:bg-[#080D19] dark:text-slate-100 antialiased selection:bg-[#2563EB]/20 selection:text-[#2563EB]">
+  <body class="bg-white text-[#171717] dark:bg-[#101010] dark:text-neutral-100 antialiased selection:bg-[#E53935]/15 selection:text-[#E53935]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

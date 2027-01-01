@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
-import { PORT } from './server/config/env.ts';
+import { APP_URL, PORT } from './server/config/env.ts';
 import { apiRouter } from './server/routes/api.ts';
 import { runDueScheduledTasks } from './server/routes/ecosystem.ts';
 import { stripeWebhookHandler } from './server/webhooks/stripe.ts';
@@ -11,11 +11,34 @@ async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
 
+  const publicSiteUrl = (process.env.PUBLIC_SITE_URL || APP_URL).trim().replace(/\/$/, '');
+
   // Baseline security headers (no X-Frame-Options so AI Studio preview iframe works)
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self), payment=(self)');
+    if (process.env.NODE_ENV === 'production') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+    }
     next();
+  });
+
+  // Dynamic robots.txt and sitemap.xml with resolved canonical domain
+  app.get('/robots.txt', (_req, res) => {
+    const filePath = path.resolve(process.cwd(), 'public/robots.txt');
+    const raw = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : 'User-agent: *\nAllow: /\n';
+    res.type('text/plain').send(raw.replaceAll('%PUBLIC_SITE_URL%', publicSiteUrl));
+  });
+
+  app.get('/sitemap.xml', (_req, res) => {
+    const filePath = path.resolve(process.cwd(), 'public/sitemap.xml');
+    if (!fs.existsSync(filePath)) {
+      res.status(404).end();
+      return;
+    }
+    const raw = fs.readFileSync(filePath, 'utf8');
+    res.type('application/xml').send(raw.replaceAll('%PUBLIC_SITE_URL%', publicSiteUrl));
   });
 
   // Stripe webhook MUST receive exact raw body before express.json()

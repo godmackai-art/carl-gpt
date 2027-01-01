@@ -1,0 +1,9 @@
+name = "carl-gpt"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-01-01"
+
+# Production environment variables (non-secret values only).
+# Configure secrets (OPENAI_API_KEY, STRIPE_SECRET_KEY, etc.) on the Node.js
+# backend host and set BACKEND_API_URL in Cloudflare Pages environment settings.
+[vars]
+# BACKEND_API_URL = "https://api.your-deployed-backend.example"

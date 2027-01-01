@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+Allow: /pricing
+Allow: /features
+Allow: /about
+Allow: /privacy
+Allow: /terms
+
+Disallow: /api/
+Disallow: /admin
+Disallow: /settings
+Disallow: /account
+Disallow: /billing
+Disallow: /projects
+Disallow: /images
+Disallow: /voice
+Disallow: /research
+Disallow: /coding
+Disallow: /assistants
+Disallow: /tasks
+Disallow: /artifacts
+Disallow: /shared/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+
+Sitemap: %PUBLIC_SITE_URL%/sitemap.xml
